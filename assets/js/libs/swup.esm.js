@@ -1,4 +1,4 @@
-// node_modules/delegate-it/delegate.js
+// node_modules/.deno/delegate-it@6.4.0/node_modules/delegate-it/delegate.js
 var ledger = new WeakMap;
 function editLedger(wanted, baseElement, callback, setup) {
   if (!wanted && !ledger.has(baseElement)) {
@@ -64,13 +64,13 @@ function delegate(selector, type, callback, options = {}) {
   });
 }
 var delegate_default = delegate;
-// node_modules/swup/dist/Swup.modern.js
+// node_modules/.deno/swup@4.10.0/node_modules/swup/dist/Swup.modern.js
 function i() {
   return i = Object.assign ? Object.assign.bind() : function(t) {
     for (var e = 1;e < arguments.length; e++) {
-      var i2 = arguments[e];
-      for (var s in i2)
-        ({}).hasOwnProperty.call(i2, s) && (t[s] = i2[s]);
+      var i = arguments[e];
+      for (var s in i)
+        ({}).hasOwnProperty.call(i, s) && (t[s] = i[s]);
     }
     return t;
   }, i.apply(null, arguments);
@@ -78,17 +78,17 @@ function i() {
 var s = (t, e) => String(t).toLowerCase().replace(/[\s/_.]+/g, "-").replace(/[^\w-]+/g, "").replace(/--+/g, "-").replace(/^-+|-+$/g, "") || e || "";
 var n = ({ hash: t } = {}) => window.location.pathname + window.location.search + (t ? window.location.hash : "");
 var o = (t, e = {}) => {
-  const s2 = i({ url: t = t || n({ hash: true }), random: Math.random(), source: "swup" }, e);
-  window.history.pushState(s2, "", t);
+  const s = i({ url: t = t || n({ hash: true }), random: Math.random(), source: "swup" }, e);
+  window.history.pushState(s, "", t);
 };
 var r = (t = null, e = {}) => {
   t = t || n({ hash: true });
-  const s2 = i({}, window.history.state || {}, { url: t, random: Math.random(), source: "swup" }, e);
-  window.history.replaceState(s2, "", t);
+  const s = i({}, window.history.state || {}, { url: t, random: Math.random(), source: "swup" }, e);
+  window.history.replaceState(s, "", t);
 };
-var a = (e, s2, n2, o2) => {
-  const r2 = new AbortController;
-  return o2 = i({}, o2, { signal: r2.signal }), delegate_default(e, s2, n2, o2), { destroy: () => r2.abort() };
+var a = (e, s, n, o) => {
+  const r = new AbortController;
+  return o = i({}, o, { signal: r.signal }), delegate_default(e, s, n, o), { destroy: () => r.abort() };
 };
 
 class l extends URL {
@@ -112,30 +112,30 @@ class c extends Error {
   }
 }
 async function u(t, e = {}) {
-  var s2;
+  var s;
   t = l.fromUrl(t).url;
-  const { visit: n2 = this.visit } = e, o2 = i({}, this.options.requestHeaders, e.headers), r2 = (s2 = e.timeout) != null ? s2 : this.options.timeout, a2 = new AbortController, { signal: h } = a2;
-  e = i({}, e, { headers: o2, signal: h });
-  let u2, d = false, p = null;
-  r2 && r2 > 0 && (p = setTimeout(() => {
-    d = true, a2.abort("timeout");
-  }, r2));
+  const { visit: n = this.visit } = e, o = i({}, this.options.requestHeaders, e.headers), r = (s = e.timeout) != null ? s : this.options.timeout, a = new AbortController, { signal: h } = a;
+  e = i({}, e, { headers: o, signal: h });
+  let u, d = false, p = null;
+  r && r > 0 && (p = setTimeout(() => {
+    d = true, a.abort("timeout");
+  }, r));
   try {
-    u2 = await this.hooks.call("fetch:request", n2, { url: t, options: e }, (t2, { url: e2, options: i2 }) => fetch(e2, i2)), p && clearTimeout(p);
-  } catch (e2) {
+    u = await this.hooks.call("fetch:request", n, { url: t, options: e }, (t, { url: e, options: i }) => fetch(e, i)), p && clearTimeout(p);
+  } catch (e) {
     if (d)
-      throw this.hooks.call("fetch:timeout", n2, { url: t }), new c(`Request timed out: ${t}`, { url: t, timedOut: d });
-    if ((e2 == null ? undefined : e2.name) === "AbortError" || h.aborted)
+      throw this.hooks.call("fetch:timeout", n, { url: t }), new c(`Request timed out: ${t}`, { url: t, timedOut: d });
+    if ((e == null ? undefined : e.name) === "AbortError" || h.aborted)
       throw new c(`Request aborted: ${t}`, { url: t, aborted: true });
-    throw e2;
+    throw e;
   }
-  const { status: m, url: g } = u2, w = await u2.text();
+  const { status: m, url: w } = u, g = await u.text();
   if (m === 500)
-    throw this.hooks.call("fetch:error", n2, { status: m, response: u2, url: g }), new c(`Server error: ${g}`, { status: m, url: g });
-  if (!w)
-    throw new c(`Empty response: ${g}`, { status: m, url: g });
-  const { url: f } = l.fromUrl(g), v = { url: f, html: w };
-  return !n2.cache.write || e.method && e.method !== "GET" || t !== f || this.cache.set(v.url, v), v;
+    throw this.hooks.call("fetch:error", n, { status: m, response: u, url: w }), new c(`Server error: ${w}`, { status: m, url: w });
+  if (!g)
+    throw new c(`Empty response: ${w}`, { status: m, url: w });
+  const { url: f } = l.fromUrl(w), v = { url: f, html: g };
+  return !n.cache.write || e.method && e.method !== "GET" || t !== f || this.cache.set(v.url, v), v;
 }
 
 class d {
@@ -147,8 +147,8 @@ class d {
   }
   get all() {
     const t = new Map;
-    return this.pages.forEach((e, s2) => {
-      t.set(s2, i({}, e));
+    return this.pages.forEach((e, s) => {
+      t.set(s, i({}, e));
     }), t;
   }
   has(t) {
@@ -163,8 +163,8 @@ class d {
   }
   update(t, e) {
     t = this.resolve(t);
-    const s2 = i({}, this.get(t), e, { url: t });
-    this.pages.set(t, s2);
+    const s = i({}, this.get(t), e, { url: t });
+    this.pages.set(t, s);
   }
   delete(t) {
     this.pages.delete(this.resolve(t));
@@ -173,8 +173,8 @@ class d {
     this.pages.clear(), this.swup.hooks.callSync("cache:clear", undefined, undefined);
   }
   prune(t) {
-    this.pages.forEach((e, i2) => {
-      t(i2, e) && this.delete(i2);
+    this.pages.forEach((e, i) => {
+      t(i, e) && this.delete(i);
     });
   }
   resolve(t) {
@@ -184,25 +184,25 @@ class d {
 }
 var p = (t, e = document) => e.querySelector(t);
 var m = (t, e = document) => Array.from(e.querySelectorAll(t));
-var g = () => new Promise((t) => {
+var w = () => new Promise((t) => {
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       t();
     });
   });
 });
-function w(t) {
+function g(t) {
   return !!t && (typeof t == "object" || typeof t == "function") && typeof t.then == "function";
 }
 function f(t, e = []) {
-  return new Promise((i2, s2) => {
-    const n2 = t(...e);
-    w(n2) ? n2.then(i2, s2) : i2(n2);
+  return new Promise((i, s) => {
+    const n = t(...e);
+    g(n) ? n.then(i, s) : i(n);
   });
 }
 function y(t, e) {
-  const i2 = t == null ? undefined : t.closest(`[${e}]`);
-  return i2 != null && i2.hasAttribute(e) ? (i2 == null ? undefined : i2.getAttribute(e)) || true : undefined;
+  const i = t == null ? undefined : t.closest(`[${e}]`);
+  return i != null && i.hasAttribute(e) ? (i == null ? undefined : i.getAttribute(e)) || true : undefined;
 }
 
 class k {
@@ -227,7 +227,7 @@ class k {
   }
   clear() {
     this.targets.forEach((t) => {
-      const e = t.className.split(" ").filter((t2) => this.isSwupClass(t2));
+      const e = t.className.split(" ").filter((t) => this.isSwupClass(t));
       t.classList.remove(...e);
     });
   }
@@ -239,8 +239,8 @@ class k {
 class b {
   constructor(t, e) {
     this.id = undefined, this.state = undefined, this.from = undefined, this.to = undefined, this.containers = undefined, this.animation = undefined, this.trigger = undefined, this.cache = undefined, this.history = undefined, this.scroll = undefined, this.meta = undefined;
-    const { to: i2, from: s2, hash: n2, el: o2, event: r2 } = e;
-    this.id = Math.random(), this.state = 1, this.from = { url: s2 != null ? s2 : t.location.url, hash: t.location.hash }, this.to = { url: i2, hash: n2 }, this.containers = t.options.containers, this.animation = { animate: true, wait: false, name: undefined, native: t.options.native, scope: t.options.animationScope, selector: t.options.animationSelector }, this.trigger = { el: o2, event: r2 }, this.cache = { read: t.options.cache, write: t.options.cache }, this.history = { action: "push", popstate: false, direction: undefined }, this.scroll = { reset: true, target: undefined }, this.meta = {};
+    const { to: i, from: s, hash: n, el: o, event: r } = e;
+    this.id = Math.random(), this.state = 1, this.from = { url: s != null ? s : t.location.url, hash: t.location.hash }, this.to = { url: i, hash: n }, this.containers = t.options.containers, this.animation = { animate: true, wait: false, name: undefined, native: t.options.native, scope: t.options.animationScope, selector: t.options.animationSelector }, this.trigger = { el: o, event: r }, this.cache = { read: t.options.cache, write: t.options.cache }, this.history = { action: "push", popstate: false, direction: undefined }, this.scroll = { reset: true, target: undefined }, this.meta = {};
   }
   advance(t) {
     this.state < t && (this.state = t);
@@ -264,7 +264,7 @@ function S(t) {
 
 class E {
   constructor(t) {
-    this.swup = undefined, this.registry = new Map, this.hooks = ["animation:out:start", "animation:out:await", "animation:out:end", "animation:in:start", "animation:in:await", "animation:in:end", "animation:skip", "cache:clear", "cache:set", "content:replace", "content:scroll", "enable", "disable", "fetch:request", "fetch:error", "fetch:timeout", "history:popstate", "link:click", "link:self", "link:anchor", "link:newtab", "page:load", "page:view", "scroll:top", "scroll:anchor", "visit:start", "visit:transition", "visit:abort", "visit:end"], this.nextHookId = 0, this.swup = t, this.init();
+    this.swup = undefined, this.registry = new Map, this.hooks = ["animation:out:start", "animation:out:await", "animation:out:end", "animation:in:start", "animation:in:await", "animation:in:end", "animation:skip", "cache:clear", "cache:set", "content:replace", "content:scroll", "enable", "disable", "fetch:request", "fetch:error", "fetch:timeout", "history:popstate", "link:click", "link:self", "link:anchor", "link:newtab", "page:load", "page:view", "scroll:top", "scroll:anchor", "visit:start", "visit:transition", "visit:abort", "visit:end", "visit:fail"], this.nextHookId = 0, this.swup = t, this.init();
   }
   init() {
     this.hooks.forEach((t) => this.create(t));
@@ -284,139 +284,139 @@ class E {
   clear() {
     this.registry.forEach((t) => t.clear());
   }
-  on(t, e, s2 = {}) {
-    const n2 = this.get(t);
-    if (!n2)
+  on(t, e, s = {}) {
+    const n = this.get(t);
+    if (!n)
       return console.warn(`Hook '${t}' not found.`), () => {};
-    const o2 = i({}, s2, { id: ++this.nextHookId, hook: t, handler: e });
-    return n2.set(e, o2), () => this.off(t, e);
+    const o = i({}, s, { id: ++this.nextHookId, hook: t, handler: e });
+    return n.set(e, o), () => this.off(t, e);
   }
-  before(t, e, s2 = {}) {
-    return this.on(t, e, i({}, s2, { before: true }));
+  before(t, e, s = {}) {
+    return this.on(t, e, i({}, s, { before: true }));
   }
-  replace(t, e, s2 = {}) {
-    return this.on(t, e, i({}, s2, { replace: true }));
+  replace(t, e, s = {}) {
+    return this.on(t, e, i({}, s, { replace: true }));
   }
-  once(t, e, s2 = {}) {
-    return this.on(t, e, i({}, s2, { once: true }));
+  once(t, e, s = {}) {
+    return this.on(t, e, i({}, s, { once: true }));
   }
   off(t, e) {
-    const i2 = this.get(t);
-    i2 && e ? i2.delete(e) || console.warn(`Handler for hook '${t}' not found.`) : i2 && i2.clear();
+    const i = this.get(t);
+    i && e ? i.delete(e) || console.warn(`Handler for hook '${t}' not found.`) : i && i.clear();
   }
-  async call(t, e, i2, s2) {
-    const [n2, o2, r2] = this.parseCallArgs(t, e, i2, s2), { before: a2, handler: l2, after: h } = this.getHandlers(t, r2);
-    await this.run(a2, n2, o2);
-    const [c2] = await this.run(l2, n2, o2, true);
-    return await this.run(h, n2, o2), this.dispatchDomEvent(t, n2, o2), c2;
+  async call(t, e, i, s) {
+    const [n, o, r] = this.parseCallArgs(t, e, i, s), { before: a, handler: l, after: h } = this.getHandlers(t, r);
+    await this.run(a, n, o);
+    const [c] = await this.run(l, n, o, true);
+    return await this.run(h, n, o), this.dispatchDomEvent(t, n, o), c;
   }
-  callSync(t, e, i2, s2) {
-    const [n2, o2, r2] = this.parseCallArgs(t, e, i2, s2), { before: a2, handler: l2, after: h } = this.getHandlers(t, r2);
-    this.runSync(a2, n2, o2);
-    const [c2] = this.runSync(l2, n2, o2, true);
-    return this.runSync(h, n2, o2), this.dispatchDomEvent(t, n2, o2), c2;
+  callSync(t, e, i, s) {
+    const [n, o, r] = this.parseCallArgs(t, e, i, s), { before: a, handler: l, after: h } = this.getHandlers(t, r);
+    this.runSync(a, n, o);
+    const [c] = this.runSync(l, n, o, true);
+    return this.runSync(h, n, o), this.dispatchDomEvent(t, n, o), c;
   }
-  parseCallArgs(t, e, i2, s2) {
-    return e instanceof b || typeof e != "object" && typeof i2 != "function" ? [e, i2, s2] : [undefined, e, i2];
+  parseCallArgs(t, e, i, s) {
+    return e instanceof b || typeof e != "object" && typeof i != "function" ? [e, i, s] : [undefined, e, i];
   }
-  async run(t, e = this.swup.visit, i2, s2 = false) {
-    const n2 = [];
-    for (const { hook: o2, handler: r2, defaultHandler: a2, once: l2 } of t)
+  async run(t, e = this.swup.visit, i, s = false) {
+    const n = [];
+    for (const { hook: o, handler: r, defaultHandler: a, once: l } of t)
       if (e == null || !e.done) {
-        l2 && this.off(o2, r2);
+        l && this.off(o, r);
         try {
-          const t2 = await f(r2, [e, i2, a2]);
-          n2.push(t2);
-        } catch (t2) {
-          if (s2)
-            throw t2;
-          console.error(`Error in hook '${o2}':`, t2);
+          const t = await f(r, [e, i, a]);
+          n.push(t);
+        } catch (t) {
+          if (s)
+            throw t;
+          console.error(`Error in hook '${o}':`, t);
         }
       }
-    return n2;
+    return n;
   }
-  runSync(t, e = this.swup.visit, i2, s2 = false) {
-    const n2 = [];
-    for (const { hook: o2, handler: r2, defaultHandler: a2, once: l2 } of t)
+  runSync(t, e = this.swup.visit, i, s = false) {
+    const n = [];
+    for (const { hook: o, handler: r, defaultHandler: a, once: l } of t)
       if (e == null || !e.done) {
-        l2 && this.off(o2, r2);
+        l && this.off(o, r);
         try {
-          const t2 = r2(e, i2, a2);
-          n2.push(t2), w(t2) && console.warn(`Swup will not await Promises in handler for synchronous hook '${o2}'.`);
-        } catch (t2) {
-          if (s2)
-            throw t2;
-          console.error(`Error in hook '${o2}':`, t2);
+          const t = r(e, i, a);
+          n.push(t), g(t) && console.warn(`Swup will not await Promises in handler for synchronous hook '${o}'.`);
+        } catch (t) {
+          if (s)
+            throw t;
+          console.error(`Error in hook '${o}':`, t);
         }
       }
-    return n2;
+    return n;
   }
   getHandlers(t, e) {
-    const i2 = this.get(t);
-    if (!i2)
+    const i = this.get(t);
+    if (!i)
       return { found: false, before: [], handler: [], after: [], replaced: false };
-    const s2 = Array.from(i2.values()), n2 = this.sortRegistrations, o2 = s2.filter(({ before: t2, replace: e2 }) => t2 && !e2).sort(n2), r2 = s2.filter(({ replace: t2 }) => t2).filter((t2) => true).sort(n2), a2 = s2.filter(({ before: t2, replace: e2 }) => !t2 && !e2).sort(n2), l2 = r2.length > 0;
+    const s = Array.from(i.values()), n = this.sortRegistrations, o = s.filter(({ before: t, replace: e }) => t && !e).sort(n), r = s.filter(({ replace: t }) => t).filter((t) => true).sort(n), a = s.filter(({ before: t, replace: e }) => !t && !e).sort(n), l = r.length > 0;
     let h = [];
-    if (e && (h = [{ id: 0, hook: t, handler: e }], l2)) {
-      const i3 = r2.length - 1, { handler: s3, once: n3 } = r2[i3], o3 = (t2) => {
-        const i4 = r2[t2 - 1];
-        return i4 ? (e2, s4) => i4.handler(e2, s4, o3(t2 - 1)) : e;
+    if (e && (h = [{ id: 0, hook: t, handler: e }], l)) {
+      const i = r.length - 1, { handler: s, once: n } = r[i], o = (t) => {
+        const i = r[t - 1];
+        return i ? (e, s) => i.handler(e, s, o(t - 1)) : e;
       };
-      h = [{ id: 0, hook: t, once: n3, handler: s3, defaultHandler: o3(i3) }];
+      h = [{ id: 0, hook: t, once: n, handler: s, defaultHandler: o(i) }];
     }
-    return { found: true, before: o2, handler: h, after: a2, replaced: l2 };
+    return { found: true, before: o, handler: h, after: a, replaced: l };
   }
   sortRegistrations(t, e) {
-    var i2, s2;
-    return ((i2 = t.priority) != null ? i2 : 0) - ((s2 = e.priority) != null ? s2 : 0) || t.id - e.id || 0;
+    var i, s;
+    return ((i = t.priority) != null ? i : 0) - ((s = e.priority) != null ? s : 0) || t.id - e.id || 0;
   }
-  dispatchDomEvent(t, e, i2) {
+  dispatchDomEvent(t, e, i) {
     if (e != null && e.done)
       return;
-    const s2 = { hook: t, args: i2, visit: e || this.swup.visit };
-    document.dispatchEvent(new CustomEvent("swup:any", { detail: s2, bubbles: true })), document.dispatchEvent(new CustomEvent(`swup:${t}`, { detail: s2, bubbles: true }));
+    const s = { hook: t, args: i, visit: e || this.swup.visit };
+    document.dispatchEvent(new CustomEvent("swup:any", { detail: s, bubbles: true })), document.dispatchEvent(new CustomEvent(`swup:${t}`, { detail: s, bubbles: true }));
   }
   parseName(t) {
-    const [e, ...s2] = t.split(".");
-    return [e, s2.reduce((t2, e2) => i({}, t2, { [e2]: true }), {})];
+    const [e, ...s] = t.split(".");
+    return [e, s.reduce((t, e) => i({}, t, { [e]: true }), {})];
   }
 }
 var C = (t) => {
   if (t && t.charAt(0) === "#" && (t = t.substring(1)), !t)
     return null;
   const e = decodeURIComponent(t);
-  let i2 = document.getElementById(t) || document.getElementById(e) || p(`a[name='${CSS.escape(t)}']`) || p(`a[name='${CSS.escape(e)}']`);
-  return i2 || t !== "top" || (i2 = document.body), i2;
+  let i = document.getElementById(t) || document.getElementById(e) || p(`a[name='${CSS.escape(t)}']`) || p(`a[name='${CSS.escape(e)}']`);
+  return i || t !== "top" || (i = document.body), i;
 };
 var U = "transition";
 var $ = "animation";
 async function P({ selector: t, elements: e }) {
   if (t === false && !e)
     return;
-  let i2 = [];
+  let i = [];
   if (e)
-    i2 = Array.from(e);
-  else if (t && (i2 = m(t, document.body), !i2.length))
+    i = Array.from(e);
+  else if (t && (i = m(t, document.body), !i.length))
     return void console.warn(`[swup] No elements found matching animationSelector \`${t}\``);
-  const s2 = i2.map((t2) => function(t3) {
-    const { type: e2, timeout: i3, propCount: s3 } = function(t4) {
-      const e3 = window.getComputedStyle(t4), i4 = x(e3, `${U}Delay`), s4 = x(e3, `${U}Duration`), n2 = A(i4, s4), o2 = x(e3, `${$}Delay`), r2 = x(e3, `${$}Duration`), a2 = A(o2, r2), l2 = Math.max(n2, a2), h = l2 > 0 ? n2 > a2 ? U : $ : null;
-      return { type: h, timeout: l2, propCount: h ? h === U ? s4.length : r2.length : 0 };
-    }(t3);
-    return !(!e2 || !i3) && new Promise((n2) => {
-      const o2 = `${e2}end`, r2 = performance.now();
-      let a2 = 0;
-      const l2 = () => {
-        t3.removeEventListener(o2, h), n2();
-      }, h = (e3) => {
-        e3.target === t3 && ((performance.now() - r2) / 1000 < e3.elapsedTime || ++a2 >= s3 && l2());
+  const s = i.map((t) => function(t) {
+    const { type: e, timeout: i, propCount: s } = function(t) {
+      const e = window.getComputedStyle(t), i = x(e, `${U}Delay`), s = x(e, `${U}Duration`), n = A(i, s), o = x(e, `${$}Delay`), r = x(e, `${$}Duration`), a = A(o, r), l = Math.max(n, a), h = l > 0 ? n > a ? U : $ : null;
+      return { type: h, timeout: l, propCount: h ? h === U ? s.length : r.length : 0 };
+    }(t);
+    return !(!e || !i) && new Promise((n) => {
+      const o = `${e}end`, r = performance.now();
+      let a = 0;
+      const l = () => {
+        t.removeEventListener(o, h), n();
+      }, h = (e) => {
+        e.target === t && ((performance.now() - r) / 1000 < e.elapsedTime || ++a >= s && l());
       };
       setTimeout(() => {
-        a2 < s3 && l2();
-      }, i3 + 1), t3.addEventListener(o2, h);
+        a < s && l();
+      }, i + 1), t.addEventListener(o, h);
     });
-  }(t2)).filter((t2) => t2 !== false);
-  s2.length ? await Promise.all(s2) : t && console.warn(`[swup] No CSS animation duration defined on elements matching \`${t}\``);
+  }(t)).filter((t) => t !== false);
+  s.length ? await Promise.all(s) : t && console.warn(`[swup] No CSS animation duration defined on elements matching \`${t}\``);
 }
 function x(t, e) {
   return (t[e] || "").split(", ");
@@ -424,117 +424,125 @@ function x(t, e) {
 function A(t, e) {
   for (;t.length < e.length; )
     t = t.concat(t);
-  return Math.max(...e.map((e2, i2) => H(e2) + H(t[i2])));
+  return Math.max(...e.map((e, i) => H(e) + H(t[i])));
 }
 function H(t) {
   return 1000 * parseFloat(t);
 }
-function I(t, e = {}, s2 = {}) {
+function V(t, e = {}, s = {}) {
   if (typeof t != "string")
     throw new Error("swup.navigate() requires a URL parameter");
-  if (this.shouldIgnoreVisit(t, { el: s2.el, event: s2.event }))
+  if (this.shouldIgnoreVisit(t, { el: s.el, event: s.event }))
     return void window.location.assign(t);
-  const { url: n2, hash: o2 } = l.fromUrl(t), r2 = this.createVisit(i({}, s2, { to: n2, hash: o2 }));
-  this.performNavigation(r2, e);
+  const { url: n, hash: o } = l.fromUrl(t), r = this.createVisit(i({}, s, { to: n, hash: o }));
+  this.performNavigation(r, e);
 }
-async function V(t, e = {}) {
+async function I(t, e = {}) {
   if (this.navigating) {
     if (this.visit.state >= 6)
       return t.state = 2, void (this.onVisitEnd = () => this.performNavigation(t, e));
     await this.hooks.call("visit:abort", this.visit, undefined), delete this.visit.to.document, this.visit.state = 8;
   }
   this.navigating = true, this.visit = t;
-  const { el: i2 } = t.trigger;
+  const { el: i } = t.trigger;
   e.referrer = e.referrer || this.location.url, e.animate === false && (t.animation.animate = false), t.animation.animate || this.classes.clear();
-  const n2 = e.history || y(i2, "data-swup-history");
-  typeof n2 == "string" && ["push", "replace"].includes(n2) && (t.history.action = n2);
-  const a2 = e.animation || y(i2, "data-swup-animation");
-  var h, c2;
-  typeof a2 == "string" && (t.animation.name = a2), t.meta = e.meta || {}, typeof e.cache == "object" ? (t.cache.read = (h = e.cache.read) != null ? h : t.cache.read, t.cache.write = (c2 = e.cache.write) != null ? c2 : t.cache.write) : e.cache !== undefined && (t.cache = { read: !!e.cache, write: !!e.cache }), delete e.cache;
+  const n = e.history || y(i, "data-swup-history");
+  typeof n == "string" && ["push", "replace"].includes(n) && (t.history.action = n);
+  const a = e.animation || y(i, "data-swup-animation");
+  var h, c;
+  typeof a == "string" && (t.animation.name = a), t.meta = e.meta || {}, typeof e.cache == "object" ? (t.cache.read = (h = e.cache.read) != null ? h : t.cache.read, t.cache.write = (c = e.cache.write) != null ? c : t.cache.write) : e.cache !== undefined && (t.cache = { read: !!e.cache, write: !!e.cache }), delete e.cache;
   try {
     await this.hooks.call("visit:start", t, undefined), t.state = 3;
-    const i3 = this.hooks.call("page:load", t, { options: e }, async (t2, e2) => {
-      let i4;
-      return t2.cache.read && (i4 = this.cache.get(t2.to.url)), e2.page = i4 || await this.fetchPage(t2.to.url, e2.options), e2.cache = !!i4, e2.page;
+    const i = this.hooks.call("page:load", t, { options: e }, async (t, e) => {
+      let i;
+      return t.cache.read && (i = this.cache.get(t.to.url)), e.page = i || await this.fetchPage(t.to.url, e.options), e.cache = !!i, e.page;
     });
-    i3.then(({ html: e2 }) => {
-      t.advance(5), t.to.html = e2, t.to.document = new DOMParser().parseFromString(e2, "text/html");
+    i.then(({ html: e }) => {
+      t.advance(5), t.to.html = e, t.to.document = new DOMParser().parseFromString(e, "text/html");
     });
-    const n3 = t.to.url + t.to.hash;
-    if (t.history.popstate || (t.history.action === "replace" || t.to.url === this.location.url ? r(n3) : (this.currentHistoryIndex++, o(n3, { index: this.currentHistoryIndex }))), this.location = l.fromUrl(n3), t.history.popstate && this.classes.add("is-popstate"), t.animation.name && this.classes.add(`to-${s(t.animation.name)}`), t.animation.wait && await i3, t.ignored)
+    const n = t.to.url + t.to.hash;
+    if (t.history.popstate || (t.history.action === "replace" || t.to.url === this.location.url ? r(n) : (this.currentHistoryIndex++, o(n, { index: this.currentHistoryIndex }))), this.location = l.fromUrl(n), t.history.popstate && this.classes.add("is-popstate"), t.animation.name && this.classes.add(`to-${s(t.animation.name)}`), t.animation.wait && await i, t.ignored)
       throw new Error(`Visit to ${t.to.url} manually ignored`);
     if (t.done)
       return;
     if (await this.hooks.call("visit:transition", t, undefined, async () => {
       if (!t.animation.animate)
-        return await this.hooks.call("animation:skip", undefined), void await this.renderPage(t, await i3);
-      t.advance(4), await this.animatePageOut(t), t.animation.native && document.startViewTransition ? await document.startViewTransition(async () => await this.renderPage(t, await i3)).finished : await this.renderPage(t, await i3), await this.animatePageIn(t);
+        return await this.hooks.call("animation:skip", undefined), void await this.renderPage(t, await i);
+      t.advance(4), await this.animatePageOut(t), t.animation.native && document.startViewTransition ? await document.startViewTransition(async () => await this.renderPage(t, await i)).finished : await this.renderPage(t, await i), await this.animatePageIn(t);
     }), t.done)
       return;
     await this.hooks.call("visit:end", t, undefined, () => this.classes.clear()), t.state = 7, this.navigating = false, this.onVisitEnd && (this.onVisitEnd(), this.onVisitEnd = undefined);
-  } catch (e2) {
-    if (!e2 || e2 != null && e2.aborted)
+  } catch (e) {
+    if (!e || e != null && e.aborted)
       return void t.advance(8);
-    t.advance(9), console.error(e2), this.options.skipPopStateHandling = () => (window.location.assign(t.to.url + t.to.hash), true), window.history.back();
+    if (t.ignored)
+      return void L.call(this, t);
+    await this.hooks.call("visit:fail", t, { error: e }, (t, { error: e }) => {
+      console.error(e), L.call(this, t);
+    }), t.advance(9);
   } finally {
-    delete t.to.document;
+    delete t.to.document, this.visit === t && (this.navigating = false);
   }
 }
-var L = async function(t) {
+function L(t) {
+  const e = t.to.url + t.to.hash;
+  n() === t.to.url ? (window.removeEventListener("popstate", this.handlePopState), window.addEventListener("popstate", () => window.location.assign(e), { once: true }), window.history.back()) : window.location.assign(e);
+}
+var T = async function(t) {
   await this.hooks.call("animation:out:start", t, undefined, () => {
     this.classes.add("is-changing", "is-animating", "is-leaving");
-  }), await this.hooks.call("animation:out:await", t, { skip: false }, (t2, { skip: e }) => {
+  }), await this.hooks.call("animation:out:await", t, { skip: false }, (t, { skip: e }) => {
     if (!e)
-      return this.awaitAnimations({ selector: t2.animation.selector });
+      return this.awaitAnimations({ selector: t.animation.selector });
   }), await this.hooks.call("animation:out:end", t, undefined);
 };
 var q = function(t) {
   var e;
-  const i2 = t.to.document;
-  if (!i2)
+  const i = t.to.document;
+  if (!i)
     return false;
-  const s2 = ((e = i2.querySelector("title")) == null ? undefined : e.innerText) || "";
-  document.title = s2;
-  const n2 = m('[data-swup-persist]:not([data-swup-persist=""])'), o2 = t.containers.map((t2) => {
-    const e2 = document.querySelector(t2), s3 = i2.querySelector(t2);
-    return e2 && s3 ? (e2.replaceWith(s3.cloneNode(true)), true) : (e2 || console.warn(`[swup] Container missing in current document: ${t2}`), s3 || console.warn(`[swup] Container missing in incoming document: ${t2}`), false);
+  const s = ((e = i.querySelector("title")) == null ? undefined : e.innerText) || "";
+  document.title = s;
+  const n = m('[data-swup-persist]:not([data-swup-persist=""])'), o = t.containers.map((t) => {
+    const e = document.querySelector(t), s = i.querySelector(t);
+    return e && s ? (e.replaceWith(s.cloneNode(true)), true) : (e || console.warn(`[swup] Container missing in current document: ${t}`), s || console.warn(`[swup] Container missing in incoming document: ${t}`), false);
   }).filter(Boolean);
-  return n2.forEach((t2) => {
-    const e2 = t2.getAttribute("data-swup-persist"), i3 = p(`[data-swup-persist="${e2}"]`);
-    i3 && i3 !== t2 && i3.replaceWith(t2);
-  }), o2.length === t.containers.length;
+  return n.forEach((t) => {
+    const e = t.getAttribute("data-swup-persist"), i = p(`[data-swup-persist="${e}"]`);
+    i && i !== t && i.replaceWith(t);
+  }), o.length === t.containers.length;
 };
 var R = function(t) {
-  const e = { behavior: "auto" }, { target: s2, reset: n2 } = t.scroll, o2 = s2 != null ? s2 : t.to.hash;
-  let r2 = false;
-  return o2 && (r2 = this.hooks.callSync("scroll:anchor", t, { hash: o2, options: e }, (t2, { hash: e2, options: i2 }) => {
-    const s3 = this.getAnchorElement(e2);
-    return s3 && s3.scrollIntoView(i2), !!s3;
-  })), n2 && !r2 && (r2 = this.hooks.callSync("scroll:top", t, { options: e }, (t2, { options: e2 }) => (window.scrollTo(i({ top: 0, left: 0 }, e2)), true))), r2;
+  const e = { behavior: "auto" }, { target: s, reset: n } = t.scroll, o = s != null ? s : t.to.hash;
+  let r = false;
+  return o && (r = this.hooks.callSync("scroll:anchor", t, { hash: o, options: e }, (t, { hash: e, options: i }) => {
+    const s = this.getAnchorElement(e);
+    return s && s.scrollIntoView(i), !!s;
+  })), n && !r && (r = this.hooks.callSync("scroll:top", t, { options: e }, (t, { options: e }) => (window.scrollTo(i({ top: 0, left: 0 }, e)), true))), r;
 };
-var T = async function(t) {
+var N = async function(t) {
   if (t.done)
     return;
-  const e = this.hooks.call("animation:in:await", t, { skip: false }, (t2, { skip: e2 }) => {
-    if (!e2)
-      return this.awaitAnimations({ selector: t2.animation.selector });
+  const e = this.hooks.call("animation:in:await", t, { skip: false }, (t, { skip: e }) => {
+    if (!e)
+      return this.awaitAnimations({ selector: t.animation.selector });
   });
-  await g(), await this.hooks.call("animation:in:start", t, undefined, () => {
+  await w(), await this.hooks.call("animation:in:start", t, undefined, () => {
     this.classes.remove("is-animating");
   }), await e, await this.hooks.call("animation:in:end", t, undefined);
 };
-var N = async function(t, e) {
+var O = async function(t, e) {
   if (t.done)
     return;
   t.advance(6);
-  const { url: i2 } = e;
-  this.isSameResolvedUrl(n(), i2) || (r(i2), this.location = l.fromUrl(i2), t.to.url = this.location.url, t.to.hash = this.location.hash), await this.hooks.call("content:replace", t, { page: e }, (t2, {}) => {
-    if (this.classes.remove("is-leaving"), t2.animation.animate && this.classes.add("is-rendering"), !this.replaceContent(t2))
+  const { url: i } = e;
+  this.isSameResolvedUrl(n(), i) || (r(i), this.location = l.fromUrl(i), t.to.url = this.location.url, t.to.hash = this.location.hash), await this.hooks.call("content:replace", t, { page: e }, (t, {}) => {
+    if (this.classes.remove("is-leaving"), t.animation.animate && this.classes.add("is-rendering"), !this.replaceContent(t))
       throw new Error("[swup] Container mismatch, aborting");
-    t2.animation.animate && (this.classes.add("is-changing", "is-animating", "is-rendering"), t2.animation.name && this.classes.add(`to-${s(t2.animation.name)}`));
+    t.animation.animate && (this.classes.add("is-changing", "is-animating", "is-rendering"), t.animation.name && this.classes.add(`to-${s(t.animation.name)}`));
   }), await this.hooks.call("content:scroll", t, undefined, () => this.scrollToContent(t)), await this.hooks.call("page:view", t, { url: this.location.url, title: document.title });
 };
-var O = function(t) {
+var D = function(t) {
   var e;
   if (e = t, Boolean(e == null ? undefined : e.isSwupPlugin)) {
     if (t.swup = this, !t._checkRequirements || t._checkRequirements())
@@ -542,48 +550,48 @@ var O = function(t) {
   } else
     console.error("Not a swup plugin instance", t);
 };
-function D(t) {
+function M(t) {
   const e = this.findPlugin(t);
   if (e)
-    return e.unmount(), e._afterUnmount && e._afterUnmount(), this.plugins = this.plugins.filter((t2) => t2 !== e), this.plugins;
+    return e.unmount(), e._afterUnmount && e._afterUnmount(), this.plugins = this.plugins.filter((t) => t !== e), this.plugins;
   console.error("No such plugin", e);
 }
-function M(t) {
+function W(t) {
   return this.plugins.find((e) => typeof t == "string" ? [`Swup${t}`, t].includes(e.name) : e === t);
 }
-function W(t) {
+function j(t) {
   if (typeof this.options.resolveUrl != "function")
     return console.warn("[swup] options.resolveUrl expects a callback function."), t;
   const e = this.options.resolveUrl(t);
   return e && typeof e == "string" ? e.startsWith("//") || e.startsWith("http") ? (console.warn("[swup] options.resolveUrl needs to return a relative url"), t) : e : (console.warn("[swup] options.resolveUrl needs to return a url"), t);
 }
-function j(t, e) {
+function B(t, e) {
   return this.resolveUrl(t) === this.resolveUrl(e);
 }
-var B = { animateHistoryBrowsing: false, animationSelector: '[class*="transition-"]', animationScope: "html", cache: true, containers: ["#swup"], hooks: {}, ignoreVisit: (t, { el: e } = {}) => !(e == null || !e.closest("[data-no-swup]")), linkSelector: "a[href]", linkToSelf: "scroll", native: false, plugins: [], resolveUrl: (t) => t, requestHeaders: { "X-Requested-With": "swup", Accept: "text/html, application/xhtml+xml" }, skipPopStateHandling: (t) => {
+var _ = { animateHistoryBrowsing: false, animationSelector: '[class*="transition-"]', animationScope: "html", cache: true, containers: ["#swup"], hooks: {}, ignoreVisit: (t, { el: e } = {}) => !(e == null || !e.closest("[data-no-swup]")), linkSelector: "a[href]", linkToSelf: "scroll", native: false, plugins: [], resolveUrl: (t) => t, requestHeaders: { "X-Requested-With": "swup", Accept: "text/html, application/xhtml+xml" }, skipPopStateHandling: (t) => {
   var e;
   return ((e = t.state) == null ? undefined : e.source) !== "swup";
 }, timeout: 0 };
 
-class _ {
+class F {
   get currentPageUrl() {
     return this.location.url;
   }
   constructor(t = {}) {
-    var e, s2;
-    this.version = "4.9.2", this.options = undefined, this.defaults = B, this.plugins = [], this.visit = undefined, this.cache = undefined, this.hooks = undefined, this.classes = undefined, this.location = l.fromUrl(window.location.href), this.currentHistoryIndex = undefined, this.clickDelegate = undefined, this.navigating = false, this.onVisitEnd = undefined, this.use = O, this.unuse = D, this.findPlugin = M, this.log = () => {}, this.navigate = I, this.performNavigation = V, this.createVisit = S, this.delegateEvent = a, this.fetchPage = u, this.awaitAnimations = P, this.renderPage = N, this.replaceContent = q, this.animatePageIn = T, this.animatePageOut = L, this.scrollToContent = R, this.getAnchorElement = C, this.getCurrentUrl = n, this.resolveUrl = W, this.isSameResolvedUrl = j, this.options = i({}, this.defaults, t), this.handleLinkClick = this.handleLinkClick.bind(this), this.handlePopState = this.handlePopState.bind(this), this.cache = new d(this), this.classes = new k(this), this.hooks = new E(this), this.visit = this.createVisit({ to: "" }), this.currentHistoryIndex = (e = (s2 = window.history.state) == null ? undefined : s2.index) != null ? e : 1, this.enable();
+    var e, s;
+    this.version = "4.10.0", this.options = undefined, this.defaults = _, this.plugins = [], this.visit = undefined, this.cache = undefined, this.hooks = undefined, this.classes = undefined, this.location = l.fromUrl(window.location.href), this.currentHistoryIndex = undefined, this.clickDelegate = undefined, this.navigating = false, this.onVisitEnd = undefined, this.use = D, this.unuse = M, this.findPlugin = W, this.log = () => {}, this.navigate = V, this.performNavigation = I, this.createVisit = S, this.delegateEvent = a, this.fetchPage = u, this.awaitAnimations = P, this.renderPage = O, this.replaceContent = q, this.animatePageIn = N, this.animatePageOut = T, this.scrollToContent = R, this.getAnchorElement = C, this.getCurrentUrl = n, this.resolveUrl = j, this.isSameResolvedUrl = B, this.options = i({}, this.defaults, t), this.handleLinkClick = this.handleLinkClick.bind(this), this.handlePopState = this.handlePopState.bind(this), this.cache = new d(this), this.classes = new k(this), this.hooks = new E(this), this.visit = this.createVisit({ to: "" }), this.currentHistoryIndex = (e = (s = window.history.state) == null ? undefined : s.index) != null ? e : 1, this.enable();
   }
   async enable() {
     var t;
     const { linkSelector: e } = this.options;
-    this.clickDelegate = this.delegateEvent(e, "click", this.handleLinkClick), window.addEventListener("popstate", this.handlePopState), this.options.animateHistoryBrowsing && (window.history.scrollRestoration = "manual"), this.options.native = this.options.native && !!document.startViewTransition, this.options.plugins.forEach((t2) => this.use(t2));
-    for (const [t2, e2] of Object.entries(this.options.hooks)) {
-      const [i2, s2] = this.hooks.parseName(t2);
-      this.hooks.on(i2, e2, s2);
+    this.clickDelegate = this.delegateEvent(e, "click", this.handleLinkClick), window.addEventListener("popstate", this.handlePopState), this.options.animateHistoryBrowsing && (window.history.scrollRestoration = "manual"), this.options.native = this.options.native && !!document.startViewTransition, this.options.plugins.forEach((t) => this.use(t));
+    for (const [t, e] of Object.entries(this.options.hooks)) {
+      const [i, s] = this.hooks.parseName(t);
+      this.hooks.on(i, e, s);
     }
-    ((t = window.history.state) == null ? undefined : t.source) !== "swup" && r(null, { index: this.currentHistoryIndex }), await g(), await this.hooks.call("enable", undefined, undefined, () => {
-      const t2 = document.documentElement;
-      t2.classList.add("swup-enabled"), t2.classList.toggle("swup-native", this.options.native);
+    ((t = window.history.state) == null ? undefined : t.source) !== "swup" && r(null, { index: this.currentHistoryIndex }), await w(), await this.hooks.call("enable", undefined, undefined, () => {
+      const t = document.documentElement;
+      t.classList.add("swup-enabled"), t.classList.toggle("swup-native", this.options.native);
     });
   }
   async destroy() {
@@ -592,39 +600,39 @@ class _ {
       t.classList.remove("swup-enabled"), t.classList.remove("swup-native");
     }), this.hooks.clear();
   }
-  shouldIgnoreVisit(t, { el: e, event: i2 } = {}) {
-    const { origin: s2, url: n2, hash: o2 } = l.fromUrl(t);
-    return s2 !== window.location.origin || !(!e || !this.triggerWillOpenNewWindow(e)) || !!this.options.ignoreVisit(n2 + o2, { el: e, event: i2 });
+  shouldIgnoreVisit(t, { el: e, event: i } = {}) {
+    const { origin: s, url: n, hash: o } = l.fromUrl(t);
+    return s !== window.location.origin || !(!e || !this.triggerWillOpenNewWindow(e)) || !!this.options.ignoreVisit(n + o, { el: e, event: i });
   }
   handleLinkClick(t) {
-    const e = t.delegateTarget, { href: i2, url: s2, hash: n2 } = l.fromElement(e);
-    if (this.shouldIgnoreVisit(i2, { el: e, event: t }))
+    const e = t.delegateTarget, { href: i, url: s, hash: n } = l.fromElement(e);
+    if (this.shouldIgnoreVisit(i, { el: e, event: t }))
       return;
-    if (this.navigating && s2 === this.visit.to.url)
+    if (this.navigating && s === this.visit.to.url)
       return void t.preventDefault();
-    const o2 = this.createVisit({ to: s2, hash: n2, el: e, event: t });
-    t.metaKey || t.ctrlKey || t.shiftKey || t.altKey ? this.hooks.callSync("link:newtab", o2, { href: i2 }) : t.button === 0 && this.hooks.callSync("link:click", o2, { el: e, event: t }, () => {
-      var e2;
-      const i3 = (e2 = o2.from.url) != null ? e2 : "";
-      t.preventDefault(), s2 && s2 !== i3 ? this.isSameResolvedUrl(s2, i3) || this.performNavigation(o2) : n2 ? this.hooks.callSync("link:anchor", o2, { hash: n2 }, () => {
-        r(s2 + n2), this.scrollToContent(o2);
-      }) : this.hooks.callSync("link:self", o2, undefined, () => {
-        this.options.linkToSelf === "navigate" ? this.performNavigation(o2) : (r(s2), this.scrollToContent(o2));
+    const o = this.createVisit({ to: s, hash: n, el: e, event: t });
+    t.metaKey || t.ctrlKey || t.shiftKey || t.altKey ? this.hooks.callSync("link:newtab", o, { href: i }) : t.button === 0 && this.hooks.callSync("link:click", o, { el: e, event: t }, () => {
+      var e;
+      const i = (e = o.from.url) != null ? e : "";
+      t.preventDefault(), s && s !== i ? this.isSameResolvedUrl(s, i) || this.performNavigation(o) : n ? this.hooks.callSync("link:anchor", o, { hash: n }, () => {
+        r(s + n), this.scrollToContent(o);
+      }) : this.hooks.callSync("link:self", o, undefined, () => {
+        this.options.linkToSelf === "navigate" ? this.performNavigation(o) : (r(s), this.scrollToContent(o));
       });
     });
   }
   handlePopState(t) {
-    var e, i2, s2, o2;
-    const r2 = (e = (i2 = t.state) == null ? undefined : i2.url) != null ? e : window.location.href;
+    var e, i, s, o;
+    const r = (e = (i = t.state) == null ? undefined : i.url) != null ? e : window.location.href;
     if (this.options.skipPopStateHandling(t))
       return;
     if (this.isSameResolvedUrl(n(), this.location.url))
       return;
-    const { url: a2, hash: h } = l.fromUrl(r2), c2 = this.createVisit({ to: a2, hash: h, event: t });
-    c2.history.popstate = true;
-    const u2 = (s2 = (o2 = t.state) == null ? undefined : o2.index) != null ? s2 : 0;
-    u2 && u2 !== this.currentHistoryIndex && (c2.history.direction = u2 - this.currentHistoryIndex > 0 ? "forwards" : "backwards", this.currentHistoryIndex = u2), c2.animation.animate = false, c2.scroll.reset = false, c2.scroll.target = false, this.options.animateHistoryBrowsing && (c2.animation.animate = true, c2.scroll.reset = true), this.hooks.callSync("history:popstate", c2, { event: t }, () => {
-      this.performNavigation(c2);
+    const { url: a, hash: h } = l.fromUrl(r), c = this.createVisit({ to: a, hash: h, event: t });
+    c.history.popstate = true;
+    const u = (s = (o = t.state) == null ? undefined : o.index) != null ? s : 0;
+    u && u !== this.currentHistoryIndex && (c.history.direction = u - this.currentHistoryIndex > 0 ? "forwards" : "backwards", this.currentHistoryIndex = u), c.animation.animate = false, c.scroll.reset = false, c.scroll.target = false, this.options.animateHistoryBrowsing && !t.hasUAVisualTransition && (c.animation.animate = true, c.scroll.reset = true), this.hooks.callSync("history:popstate", c, { event: t }, () => {
+      this.performNavigation(c);
     });
   }
   triggerWillOpenNewWindow(t) {
@@ -632,18 +640,18 @@ class _ {
   }
 }
 
-// node_modules/@swup/plugin/dist/index.modern.js
+// node_modules/.deno/@swup+plugin@4.0.0/node_modules/@swup/plugin/dist/index.modern.js
 function r2() {
-  return r2 = Object.assign ? Object.assign.bind() : function(r3) {
-    for (var n2 = 1;n2 < arguments.length; n2++) {
-      var e = arguments[n2];
+  return r2 = Object.assign ? Object.assign.bind() : function(r) {
+    for (var n = 1;n < arguments.length; n++) {
+      var e = arguments[n];
       for (var t in e)
-        Object.prototype.hasOwnProperty.call(e, t) && (r3[t] = e[t]);
+        Object.prototype.hasOwnProperty.call(e, t) && (r[t] = e[t]);
     }
-    return r3;
+    return r;
   }, r2.apply(this, arguments);
 }
-var n2 = (r3) => String(r3).split(".").map((r4) => String(parseInt(r4 || "0", 10))).concat(["0", "0"]).slice(0, 3).join(".");
+var n2 = (r) => String(r).split(".").map((r) => String(parseInt(r || "0", 10))).concat(["0", "0"]).slice(0, 3).join(".");
 
 class e {
   constructor() {
@@ -651,7 +659,7 @@ class e {
   }
   mount() {}
   unmount() {
-    this.handlersToUnregister.forEach((r3) => r3()), this.handlersToUnregister = [];
+    this.handlersToUnregister.forEach((r) => r()), this.handlersToUnregister = [];
   }
   _beforeMount() {
     if (!this.name)
@@ -659,229 +667,229 @@ class e {
   }
   _afterUnmount() {}
   _checkRequirements() {
-    return typeof this.requires != "object" || Object.entries(this.requires).forEach(([r3, e2]) => {
-      if (!function(r4, e3, t) {
-        const s2 = function(r5, n3) {
-          var e4;
-          if (r5 === "swup")
-            return (e4 = n3.version) != null ? e4 : "";
+    return typeof this.requires != "object" || Object.entries(this.requires).forEach(([r, e]) => {
+      if (!function(r, e, t) {
+        const s = function(r, n) {
+          var e;
+          if (r === "swup")
+            return (e = n.version) != null ? e : "";
           {
-            var t2;
-            const e5 = n3.findPlugin(r5);
-            return (t2 = e5 == null ? undefined : e5.version) != null ? t2 : "";
+            var t;
+            const e = n.findPlugin(r);
+            return (t = e == null ? undefined : e.version) != null ? t : "";
           }
-        }(r4, t);
-        return !!s2 && ((r5, e4) => e4.every((e5) => {
-          const [, t2, s3] = e5.match(/^([\D]+)?(.*)$/) || [];
-          var o2, i2;
-          return ((r6, n3) => {
-            const e6 = { "": (r7) => r7 === 0, ">": (r7) => r7 > 0, ">=": (r7) => r7 >= 0, "<": (r7) => r7 < 0, "<=": (r7) => r7 <= 0 };
-            return (e6[n3] || e6[""])(r6);
-          })((i2 = s3, o2 = n2(o2 = r5), i2 = n2(i2), o2.localeCompare(i2, undefined, { numeric: true })), t2 || ">=");
-        }))(s2, e3);
-      }(r3, e2 = Array.isArray(e2) ? e2 : [e2], this.swup)) {
-        const n3 = `${r3} ${e2.join(", ")}`;
-        throw new Error(`Plugin version mismatch: ${this.name} requires ${n3}`);
+        }(r, t);
+        return !!s && ((r, e) => e.every((e) => {
+          const [, t, s] = e.match(/^([\D]+)?(.*)$/) || [];
+          var o, i;
+          return ((r, n) => {
+            const e = { "": (r) => r === 0, ">": (r) => r > 0, ">=": (r) => r >= 0, "<": (r) => r < 0, "<=": (r) => r <= 0 };
+            return (e[n] || e[""])(r);
+          })((i = s, o = n2(o = r), i = n2(i), o.localeCompare(i, undefined, { numeric: true })), t || ">=");
+        }))(s, e);
+      }(r, e = Array.isArray(e) ? e : [e], this.swup)) {
+        const n = `${r} ${e.join(", ")}`;
+        throw new Error(`Plugin version mismatch: ${this.name} requires ${n}`);
       }
     }), true;
   }
-  on(r3, n3, e2 = {}) {
+  on(r, n, e = {}) {
     var t;
-    n3 = !(t = n3).name.startsWith("bound ") || t.hasOwnProperty("prototype") ? n3.bind(this) : n3;
-    const s2 = this.swup.hooks.on(r3, n3, e2);
-    return this.handlersToUnregister.push(s2), s2;
+    n = !(t = n).name.startsWith("bound ") || t.hasOwnProperty("prototype") ? n.bind(this) : n;
+    const s = this.swup.hooks.on(r, n, e);
+    return this.handlersToUnregister.push(s), s;
   }
-  once(n3, e2, t = {}) {
-    return this.on(n3, e2, r2({}, t, { once: true }));
+  once(n, e, t = {}) {
+    return this.on(n, e, r2({}, t, { once: true }));
   }
-  before(n3, e2, t = {}) {
-    return this.on(n3, e2, r2({}, t, { before: true }));
+  before(n, e, t = {}) {
+    return this.on(n, e, r2({}, t, { before: true }));
   }
-  replace(n3, e2, t = {}) {
-    return this.on(n3, e2, r2({}, t, { replace: true }));
+  replace(n, e, t = {}) {
+    return this.on(n, e, r2({}, t, { replace: true }));
   }
-  off(r3, n3) {
-    return this.swup.hooks.off(r3, n3);
+  off(r, n) {
+    return this.swup.hooks.off(r, n);
   }
 }
 
-// node_modules/compute-scroll-into-view/dist/index.js
-var t = (t2) => typeof t2 == "object" && t2 != null && t2.nodeType === 1;
-var e2 = (t2, e3) => (!e3 || t2 !== "hidden") && (t2 !== "visible" && t2 !== "clip");
-var n3 = (t2, n4) => {
-  if (t2.clientHeight < t2.scrollHeight || t2.clientWidth < t2.scrollWidth) {
-    const o2 = getComputedStyle(t2, null);
-    return e2(o2.overflowY, n4) || e2(o2.overflowX, n4) || ((t3) => {
-      const e3 = ((t4) => {
-        if (!t4.ownerDocument || !t4.ownerDocument.defaultView)
+// node_modules/.deno/compute-scroll-into-view@3.1.1/node_modules/compute-scroll-into-view/dist/index.js
+var t = (t) => typeof t == "object" && t != null && t.nodeType === 1;
+var e2 = (t, e) => (!e || t !== "hidden") && (t !== "visible" && t !== "clip");
+var n3 = (t, n) => {
+  if (t.clientHeight < t.scrollHeight || t.clientWidth < t.scrollWidth) {
+    const o = getComputedStyle(t, null);
+    return e2(o.overflowY, n) || e2(o.overflowX, n) || ((t) => {
+      const e = ((t) => {
+        if (!t.ownerDocument || !t.ownerDocument.defaultView)
           return null;
         try {
-          return t4.ownerDocument.defaultView.frameElement;
-        } catch (t5) {
+          return t.ownerDocument.defaultView.frameElement;
+        } catch (t) {
           return null;
         }
-      })(t3);
-      return !!e3 && (e3.clientHeight < t3.scrollHeight || e3.clientWidth < t3.scrollWidth);
-    })(t2);
+      })(t);
+      return !!e && (e.clientHeight < t.scrollHeight || e.clientWidth < t.scrollWidth);
+    })(t);
   }
   return false;
 };
-var o2 = (t2, e3, n4, o3, l2, r3, i2, s2) => r3 < t2 && i2 > e3 || r3 > t2 && i2 < e3 ? 0 : r3 <= t2 && s2 <= n4 || i2 >= e3 && s2 >= n4 ? r3 - t2 - o3 : i2 > e3 && s2 < n4 || r3 < t2 && s2 > n4 ? i2 - e3 + l2 : 0;
-var l2 = (t2) => {
-  const e3 = t2.parentElement;
-  return e3 == null ? t2.getRootNode().host || null : e3;
+var o2 = (t, e, n, o, l, r, i, s) => r < t && i > e || r > t && i < e ? 0 : r <= t && s <= n || i >= e && s >= n ? r - t - o : i > e && s < n || r < t && s > n ? i - e + l : 0;
+var l2 = (t) => {
+  const e = t.parentElement;
+  return e == null ? t.getRootNode().host || null : e;
 };
-var r3 = (e3, r4) => {
-  var i2, s2, d2, h;
+var r3 = (e, r) => {
+  var i, s, d, h;
   if (typeof document == "undefined")
     return [];
-  const { scrollMode: c2, block: f2, inline: u2, boundary: a2, skipOverflowHiddenElements: g2 } = r4, p2 = typeof a2 == "function" ? a2 : (t2) => t2 !== a2;
-  if (!t(e3))
+  const { scrollMode: c, block: f, inline: u, boundary: a, skipOverflowHiddenElements: g } = r, p = typeof a == "function" ? a : (t) => t !== a;
+  if (!t(e))
     throw new TypeError("Invalid target");
-  const m2 = document.scrollingElement || document.documentElement, w2 = [];
-  let W2 = e3;
-  for (;t(W2) && p2(W2); ) {
-    if (W2 = l2(W2), W2 === m2) {
-      w2.push(W2);
+  const m = document.scrollingElement || document.documentElement, w = [];
+  let W = e;
+  for (;t(W) && p(W); ) {
+    if (W = l2(W), W === m) {
+      w.push(W);
       break;
     }
-    W2 != null && W2 === document.body && n3(W2) && !n3(document.documentElement) || W2 != null && n3(W2, g2) && w2.push(W2);
+    W != null && W === document.body && n3(W) && !n3(document.documentElement) || W != null && n3(W, g) && w.push(W);
   }
-  const b2 = (s2 = (i2 = window.visualViewport) == null ? undefined : i2.width) != null ? s2 : innerWidth, H2 = (h = (d2 = window.visualViewport) == null ? undefined : d2.height) != null ? h : innerHeight, { scrollX: y2, scrollY: M2 } = window, { height: v, width: E2, top: x2, right: C2, bottom: I2, left: R2 } = e3.getBoundingClientRect(), { top: T2, right: B2, bottom: F, left: V2 } = ((t2) => {
-    const e4 = window.getComputedStyle(t2);
-    return { top: parseFloat(e4.scrollMarginTop) || 0, right: parseFloat(e4.scrollMarginRight) || 0, bottom: parseFloat(e4.scrollMarginBottom) || 0, left: parseFloat(e4.scrollMarginLeft) || 0 };
-  })(e3);
-  let k2 = f2 === "start" || f2 === "nearest" ? x2 - T2 : f2 === "end" ? I2 + F : x2 + v / 2 - T2 + F, D2 = u2 === "center" ? R2 + E2 / 2 - V2 + B2 : u2 === "end" ? C2 + B2 : R2 - V2;
-  const L2 = [];
-  for (let t2 = 0;t2 < w2.length; t2++) {
-    const e4 = w2[t2], { height: l3, width: r5, top: i3, right: s3, bottom: d3, left: h2 } = e4.getBoundingClientRect();
-    if (c2 === "if-needed" && x2 >= 0 && R2 >= 0 && I2 <= H2 && C2 <= b2 && (e4 === m2 && !n3(e4) || x2 >= i3 && I2 <= d3 && R2 >= h2 && C2 <= s3))
-      return L2;
-    const a3 = getComputedStyle(e4), g3 = parseInt(a3.borderLeftWidth, 10), p3 = parseInt(a3.borderTopWidth, 10), W3 = parseInt(a3.borderRightWidth, 10), T3 = parseInt(a3.borderBottomWidth, 10);
-    let B3 = 0, F2 = 0;
-    const V3 = "offsetWidth" in e4 ? e4.offsetWidth - e4.clientWidth - g3 - W3 : 0, S2 = "offsetHeight" in e4 ? e4.offsetHeight - e4.clientHeight - p3 - T3 : 0, X = "offsetWidth" in e4 ? e4.offsetWidth === 0 ? 0 : r5 / e4.offsetWidth : 0, Y = "offsetHeight" in e4 ? e4.offsetHeight === 0 ? 0 : l3 / e4.offsetHeight : 0;
-    if (m2 === e4)
-      B3 = f2 === "start" ? k2 : f2 === "end" ? k2 - H2 : f2 === "nearest" ? o2(M2, M2 + H2, H2, p3, T3, M2 + k2, M2 + k2 + v, v) : k2 - H2 / 2, F2 = u2 === "start" ? D2 : u2 === "center" ? D2 - b2 / 2 : u2 === "end" ? D2 - b2 : o2(y2, y2 + b2, b2, g3, W3, y2 + D2, y2 + D2 + E2, E2), B3 = Math.max(0, B3 + M2), F2 = Math.max(0, F2 + y2);
+  const b = (s = (i = window.visualViewport) == null ? undefined : i.width) != null ? s : innerWidth, H = (h = (d = window.visualViewport) == null ? undefined : d.height) != null ? h : innerHeight, { scrollX: y, scrollY: M } = window, { height: v, width: E, top: x, right: C, bottom: I, left: R } = e.getBoundingClientRect(), { top: T, right: B, bottom: F, left: V } = ((t) => {
+    const e = window.getComputedStyle(t);
+    return { top: parseFloat(e.scrollMarginTop) || 0, right: parseFloat(e.scrollMarginRight) || 0, bottom: parseFloat(e.scrollMarginBottom) || 0, left: parseFloat(e.scrollMarginLeft) || 0 };
+  })(e);
+  let k = f === "start" || f === "nearest" ? x - T : f === "end" ? I + F : x + v / 2 - T + F, D = u === "center" ? R + E / 2 - V + B : u === "end" ? C + B : R - V;
+  const L = [];
+  for (let t = 0;t < w.length; t++) {
+    const e = w[t], { height: l, width: r, top: i, right: s, bottom: d, left: h } = e.getBoundingClientRect();
+    if (c === "if-needed" && x >= 0 && R >= 0 && I <= H && C <= b && (e === m && !n3(e) || x >= i && I <= d && R >= h && C <= s))
+      return L;
+    const a = getComputedStyle(e), g = parseInt(a.borderLeftWidth, 10), p = parseInt(a.borderTopWidth, 10), W = parseInt(a.borderRightWidth, 10), T = parseInt(a.borderBottomWidth, 10);
+    let B = 0, F = 0;
+    const V = "offsetWidth" in e ? e.offsetWidth - e.clientWidth - g - W : 0, S = "offsetHeight" in e ? e.offsetHeight - e.clientHeight - p - T : 0, X = "offsetWidth" in e ? e.offsetWidth === 0 ? 0 : r / e.offsetWidth : 0, Y = "offsetHeight" in e ? e.offsetHeight === 0 ? 0 : l / e.offsetHeight : 0;
+    if (m === e)
+      B = f === "start" ? k : f === "end" ? k - H : f === "nearest" ? o2(M, M + H, H, p, T, M + k, M + k + v, v) : k - H / 2, F = u === "start" ? D : u === "center" ? D - b / 2 : u === "end" ? D - b : o2(y, y + b, b, g, W, y + D, y + D + E, E), B = Math.max(0, B + M), F = Math.max(0, F + y);
     else {
-      B3 = f2 === "start" ? k2 - i3 - p3 : f2 === "end" ? k2 - d3 + T3 + S2 : f2 === "nearest" ? o2(i3, d3, l3, p3, T3 + S2, k2, k2 + v, v) : k2 - (i3 + l3 / 2) + S2 / 2, F2 = u2 === "start" ? D2 - h2 - g3 : u2 === "center" ? D2 - (h2 + r5 / 2) + V3 / 2 : u2 === "end" ? D2 - s3 + W3 + V3 : o2(h2, s3, r5, g3, W3 + V3, D2, D2 + E2, E2);
-      const { scrollLeft: t3, scrollTop: n4 } = e4;
-      B3 = Y === 0 ? 0 : Math.max(0, Math.min(n4 + B3 / Y, e4.scrollHeight - l3 / Y + S2)), F2 = X === 0 ? 0 : Math.max(0, Math.min(t3 + F2 / X, e4.scrollWidth - r5 / X + V3)), k2 += n4 - B3, D2 += t3 - F2;
+      B = f === "start" ? k - i - p : f === "end" ? k - d + T + S : f === "nearest" ? o2(i, d, l, p, T + S, k, k + v, v) : k - (i + l / 2) + S / 2, F = u === "start" ? D - h - g : u === "center" ? D - (h + r / 2) + V / 2 : u === "end" ? D - s + W + V : o2(h, s, r, g, W + V, D, D + E, E);
+      const { scrollLeft: t, scrollTop: n } = e;
+      B = Y === 0 ? 0 : Math.max(0, Math.min(n + B / Y, e.scrollHeight - l / Y + S)), F = X === 0 ? 0 : Math.max(0, Math.min(t + F / X, e.scrollWidth - r / X + V)), k += n - B, D += t - F;
     }
-    L2.push({ el: e4, top: B3, left: F2 });
+    L.push({ el: e, top: B, left: F });
   }
-  return L2;
+  return L;
 };
 
-// node_modules/@swup/scroll-plugin/dist/index.modern.js
+// node_modules/.deno/@swup+scroll-plugin@4.0.0/node_modules/@swup/scroll-plugin/dist/index.modern.js
 function e3() {
-  return e3 = Object.assign ? Object.assign.bind() : function(t2) {
-    for (var o3 = 1;o3 < arguments.length; o3++) {
-      var e4 = arguments[o3];
-      for (var s2 in e4)
-        ({}).hasOwnProperty.call(e4, s2) && (t2[s2] = e4[s2]);
+  return e3 = Object.assign ? Object.assign.bind() : function(t) {
+    for (var o = 1;o < arguments.length; o++) {
+      var e = arguments[o];
+      for (var s in e)
+        ({}).hasOwnProperty.call(e, s) && (t[s] = e[s]);
     }
-    return t2;
+    return t;
   }, e3.apply(null, arguments);
 }
-var s2 = (t2, o3 = document) => Array.from(o3.querySelectorAll(t2));
+var s2 = (t, o = document) => Array.from(o.querySelectorAll(t));
 
 class l3 extends e {
-  constructor(t2 = {}) {
-    super(), this.name = "SwupScrollPlugin", this.requires = { swup: ">=4.2.0" }, this.defaults = { doScrollingRightAway: false, animateScroll: { betweenPages: true, samePageWithHash: true, samePage: true }, getAnchorElement: undefined, offset: 0, scrollContainers: "[data-swup-scroll-container]", shouldResetScrollPosition: () => true, markScrollTarget: false, scrollFunction: undefined }, this.options = undefined, this.cachedScrollPositions = {}, this.previousScrollRestoration = undefined, this.currentCacheKey = undefined, this.getAnchorElement = (t3 = "") => typeof this.options.getAnchorElement == "function" ? this.options.getAnchorElement(t3) : this.swup.getAnchorElement(t3), this.getOffset = (t3, o3, e4) => {
-      let s3;
-      return s3 = typeof this.options.offset == "function" ? this.options.offset(t3, o3, e4) : this.options.offset, typeof s3 == "object" && typeof s3.top == "number" && typeof s3.left == "number" ? s3 : { top: parseInt(String(s3 != null ? s3 : ""), 10) || 0, left: 0 };
-    }, this.onBeforeLinkToSelf = (t3) => {
-      t3.scroll.animate = this.shouldAnimate("samePage");
-    }, this.handleScrollToTop = (t3) => (this.scrollTo({ top: 0, left: 0 }, t3.scroll.animate), true), this.onBeforeLinkToAnchor = (t3) => {
-      t3.scroll.animate = this.shouldAnimate("samePageWithHash");
-    }, this.handleScrollToAnchor = (t3, { hash: o3 }) => this.maybeScrollToAnchor(o3, t3.scroll.animate), this.onBeforeVisitStart = (t3) => {
-      t3.scroll.scrolledToContent = false, t3.scroll.animate = this.shouldAnimate("betweenPages");
-    }, this.onVisitStart = (t3) => {
-      var o3;
-      this.cacheScrollPositions(t3.from.url), this.maybeResetScrollPositions(t3);
-      const e4 = (o3 = t3.scroll.target) != null ? o3 : t3.to.hash;
-      t3.scroll.animate && this.options.doScrollingRightAway && !e4 && this.doScrollingBetweenPages(t3);
-    }, this.handleScrollToContent = (t3) => {
-      t3.scroll.scrolledToContent || this.doScrollingBetweenPages(t3), this.restoreScrollContainers(t3.to.url);
-    }, this.doScrollingBetweenPages = (t3) => {
-      var o3;
-      if (t3.history.popstate && !t3.animation.animate)
+  constructor(t = {}) {
+    super(), this.name = "SwupScrollPlugin", this.requires = { swup: ">=4.2.0" }, this.defaults = { doScrollingRightAway: false, animateScroll: { betweenPages: true, samePageWithHash: true, samePage: true }, getAnchorElement: undefined, offset: 0, scrollContainers: "[data-swup-scroll-container]", shouldResetScrollPosition: () => true, markScrollTarget: false, scrollFunction: undefined }, this.options = undefined, this.cachedScrollPositions = {}, this.previousScrollRestoration = undefined, this.currentCacheKey = undefined, this.getAnchorElement = (t = "") => typeof this.options.getAnchorElement == "function" ? this.options.getAnchorElement(t) : this.swup.getAnchorElement(t), this.getOffset = (t, o, e) => {
+      let s;
+      return s = typeof this.options.offset == "function" ? this.options.offset(t, o, e) : this.options.offset, typeof s == "object" && typeof s.top == "number" && typeof s.left == "number" ? s : { top: parseInt(String(s != null ? s : ""), 10) || 0, left: 0 };
+    }, this.onBeforeLinkToSelf = (t) => {
+      t.scroll.animate = this.shouldAnimate("samePage");
+    }, this.handleScrollToTop = (t) => (this.scrollTo({ top: 0, left: 0 }, t.scroll.animate), true), this.onBeforeLinkToAnchor = (t) => {
+      t.scroll.animate = this.shouldAnimate("samePageWithHash");
+    }, this.handleScrollToAnchor = (t, { hash: o }) => this.maybeScrollToAnchor(o, t.scroll.animate), this.onBeforeVisitStart = (t) => {
+      t.scroll.scrolledToContent = false, t.scroll.animate = this.shouldAnimate("betweenPages");
+    }, this.onVisitStart = (t) => {
+      var o;
+      this.cacheScrollPositions(t.from.url), this.maybeResetScrollPositions(t);
+      const e = (o = t.scroll.target) != null ? o : t.to.hash;
+      t.scroll.animate && this.options.doScrollingRightAway && !e && this.doScrollingBetweenPages(t);
+    }, this.handleScrollToContent = (t) => {
+      t.scroll.scrolledToContent || this.doScrollingBetweenPages(t), this.restoreScrollContainers(t.to.url);
+    }, this.doScrollingBetweenPages = (t) => {
+      var o;
+      if (t.history.popstate && !t.animation.animate)
         return;
-      const e4 = (o3 = t3.scroll.target) != null ? o3 : t3.to.hash;
-      if (e4 && this.maybeScrollToAnchor(e4, t3.scroll.animate))
+      const e = (o = t.scroll.target) != null ? o : t.to.hash;
+      if (e && this.maybeScrollToAnchor(e, t.scroll.animate))
         return;
-      if (!t3.scroll.reset)
+      if (!t.scroll.reset)
         return;
-      const s3 = this.getCachedScrollPositions(t3.to.url), { top: l4 = 0, left: r4 = 0 } = (s3 == null ? undefined : s3.window) || { top: 0, left: 0 };
-      requestAnimationFrame(() => this.scrollTo({ top: l4, left: r4 }, t3.scroll.animate)), t3.scroll.scrolledToContent = true;
-    }, this.maybeResetScrollPositions = (t3) => {
-      const { popstate: o3 } = t3.history, { url: e4 } = t3.to, { el: s3 } = t3.trigger;
-      o3 || s3 && !this.options.shouldResetScrollPosition(s3) || this.resetScrollPositions(e4);
-    }, this.options = e3({}, this.defaults, t2);
+      const s = this.getCachedScrollPositions(t.to.url), { top: l = 0, left: r = 0 } = (s == null ? undefined : s.window) || { top: 0, left: 0 };
+      requestAnimationFrame(() => this.scrollTo({ top: l, left: r }, t.scroll.animate)), t.scroll.scrolledToContent = true;
+    }, this.maybeResetScrollPositions = (t) => {
+      const { popstate: o } = t.history, { url: e } = t.to, { el: s } = t.trigger;
+      o || s && !this.options.shouldResetScrollPosition(s) || this.resetScrollPositions(e);
+    }, this.options = e3({}, this.defaults, t);
   }
   mount() {
-    const t2 = this.swup;
-    t2.hooks.create("scroll:start"), t2.hooks.create("scroll:end"), t2.scrollTo = this.scrollTo.bind(this), this.previousScrollRestoration = window.history.scrollRestoration, t2.options.animateHistoryBrowsing && (window.history.scrollRestoration = "manual"), this.updateScrollTarget = this.updateScrollTarget.bind(this), this.options.markScrollTarget && (window.addEventListener("popstate", this.updateScrollTarget), window.addEventListener("hashchange", this.updateScrollTarget), this.on("page:view", this.updateScrollTarget), this.on("link:anchor", this.updateScrollTarget), this.on("link:self", this.updateScrollTarget), this.updateScrollTarget()), this.before("visit:start", this.onBeforeVisitStart, { priority: -1 }), this.on("visit:start", this.onVisitStart, { priority: 1 }), this.replace("content:scroll", this.handleScrollToContent), this.before("link:self", this.onBeforeLinkToSelf, { priority: -1 }), this.replace("scroll:top", this.handleScrollToTop), this.before("link:anchor", this.onBeforeLinkToAnchor, { priority: -1 }), this.replace("scroll:anchor", this.handleScrollToAnchor);
+    const t = this.swup;
+    t.hooks.create("scroll:start"), t.hooks.create("scroll:end"), t.scrollTo = this.scrollTo.bind(this), this.previousScrollRestoration = window.history.scrollRestoration, t.options.animateHistoryBrowsing && (window.history.scrollRestoration = "manual"), this.updateScrollTarget = this.updateScrollTarget.bind(this), this.options.markScrollTarget && (window.addEventListener("popstate", this.updateScrollTarget), window.addEventListener("hashchange", this.updateScrollTarget), this.on("page:view", this.updateScrollTarget), this.on("link:anchor", this.updateScrollTarget), this.on("link:self", this.updateScrollTarget), this.updateScrollTarget()), this.before("visit:start", this.onBeforeVisitStart, { priority: -1 }), this.on("visit:start", this.onVisitStart, { priority: 1 }), this.replace("content:scroll", this.handleScrollToContent), this.before("link:self", this.onBeforeLinkToSelf, { priority: -1 }), this.replace("scroll:top", this.handleScrollToTop), this.before("link:anchor", this.onBeforeLinkToAnchor, { priority: -1 }), this.replace("scroll:anchor", this.handleScrollToAnchor);
   }
   unmount() {
     super.unmount(), this.previousScrollRestoration && (window.history.scrollRestoration = this.previousScrollRestoration), window.removeEventListener("popstate", this.updateScrollTarget), window.removeEventListener("hashchange", this.updateScrollTarget), this.cachedScrollPositions = {}, delete this.swup.scrollTo;
   }
-  shouldAnimate(t2) {
-    return typeof this.options.animateScroll == "boolean" ? this.options.animateScroll : this.options.animateScroll[t2];
+  shouldAnimate(t) {
+    return typeof this.options.animateScroll == "boolean" ? this.options.animateScroll : this.options.animateScroll[t];
   }
-  maybeScrollToAnchor(t2, o3 = false) {
-    if (!t2)
+  maybeScrollToAnchor(t, o = false) {
+    if (!t)
       return false;
-    const e4 = this.getAnchorElement(t2);
-    return e4 ? e4 instanceof Element ? (this.scrollElementIntoView(e4, o3), true) : (console.warn(`Anchor target ${t2} is not a DOM node`), false) : (console.warn(`Anchor target ${t2} not found`), false);
+    const e = this.getAnchorElement(t);
+    return e ? e instanceof Element ? (this.scrollElementIntoView(e, o), true) : (console.warn(`Anchor target ${t} is not a DOM node`), false) : (console.warn(`Anchor target ${t} not found`), false);
   }
-  cacheScrollPositions(t2) {
-    const o3 = this.swup.resolveUrl(t2), e4 = s2(this.options.scrollContainers).map((t3) => ({ top: t3.scrollTop, left: t3.scrollLeft })), l4 = { window: { top: window.scrollY, left: window.scrollX }, containers: e4 };
-    this.cachedScrollPositions[o3] = l4;
+  cacheScrollPositions(t) {
+    const o = this.swup.resolveUrl(t), e = s2(this.options.scrollContainers).map((t) => ({ top: t.scrollTop, left: t.scrollLeft })), l = { window: { top: window.scrollY, left: window.scrollX }, containers: e };
+    this.cachedScrollPositions[o] = l;
   }
-  resetScrollPositions(t2) {
-    const o3 = this.swup.resolveUrl(t2);
-    delete this.cachedScrollPositions[o3];
+  resetScrollPositions(t) {
+    const o = this.swup.resolveUrl(t);
+    delete this.cachedScrollPositions[o];
   }
-  getCachedScrollPositions(t2) {
-    const o3 = this.swup.resolveUrl(t2);
-    return this.cachedScrollPositions[o3];
+  getCachedScrollPositions(t) {
+    const o = this.swup.resolveUrl(t);
+    return this.cachedScrollPositions[o];
   }
-  restoreScrollContainers(t2) {
-    const o3 = this.getCachedScrollPositions(t2);
-    o3 && o3.containers.length !== 0 && s2(this.options.scrollContainers).forEach((t3, e4) => {
-      const s3 = o3.containers[e4];
-      s3 != null && (t3.scrollTop = s3.top, t3.scrollLeft = s3.left);
+  restoreScrollContainers(t) {
+    const o = this.getCachedScrollPositions(t);
+    o && o.containers.length !== 0 && s2(this.options.scrollContainers).forEach((t, e) => {
+      const s = o.containers[e];
+      s != null && (t.scrollTop = s.top, t.scrollLeft = s.left);
     });
   }
   updateScrollTarget() {
-    var t2;
-    const { hash: o3 } = window.location, e4 = document.querySelector("[data-swup-scroll-target]");
-    let s3 = this.getAnchorElement(o3);
-    s3 instanceof HTMLBodyElement && (s3 = null), e4 !== s3 && (e4 == null || e4.removeAttribute("data-swup-scroll-target"), (t2 = s3) == null || t2.setAttribute("data-swup-scroll-target", ""));
+    var t;
+    const { hash: o } = window.location, e = document.querySelector("[data-swup-scroll-target]");
+    let s = this.getAnchorElement(o);
+    s instanceof HTMLBodyElement && (s = null), e !== s && (e == null || e.removeAttribute("data-swup-scroll-target"), (t = s) == null || t.setAttribute("data-swup-scroll-target", ""));
   }
   getRootScrollContainer() {
     return document.scrollingElement instanceof HTMLElement ? document.scrollingElement : document.documentElement;
   }
-  scrollTo(t2, o3 = true, e4) {
-    var s3;
-    const l4 = this.swup.createVisit({ to: this.swup.location.url }), { top: r4 = 0, left: n4 = 0 } = typeof t2 == "number" ? { top: t2 } : t2;
-    e4 != null || (e4 = this.getRootScrollContainer()), ((s3 = this.options.scrollFunction) != null ? s3 : this.applyScroll)(e4, r4, n4, o3, () => this.swup.hooks.callSync("scroll:start", l4, undefined), () => this.swup.hooks.callSync("scroll:end", l4, undefined));
+  scrollTo(t, o = true, e) {
+    var s;
+    const l = this.swup.createVisit({ to: this.swup.location.url }), { top: r = 0, left: n = 0 } = typeof t == "number" ? { top: t } : t;
+    e != null || (e = this.getRootScrollContainer()), ((s = this.options.scrollFunction) != null ? s : this.applyScroll)(e, r, n, o, () => this.swup.hooks.callSync("scroll:start", l, undefined), () => this.swup.hooks.callSync("scroll:end", l, undefined));
   }
-  applyScroll(t2, o3, e4, s3, l4, r4) {
-    const n4 = t2 instanceof HTMLHtmlElement || t2 instanceof HTMLBodyElement ? window : t2;
-    l4(), n4.addEventListener("scrollend", r4, { once: true }), n4.addEventListener("wheel", () => {
-      t2.scrollTo({ top: t2.scrollTop, left: t2.scrollLeft, behavior: "instant" });
-    }, { once: true }), t2.scrollTo({ top: o3, left: e4, behavior: s3 ? "smooth" : "instant" });
+  applyScroll(t, o, e, s, l, r) {
+    const n = t instanceof HTMLHtmlElement || t instanceof HTMLBodyElement ? window : t;
+    l(), n.addEventListener("scrollend", r, { once: true }), n.addEventListener("wheel", () => {
+      t.scrollTo({ top: t.scrollTop, left: t.scrollLeft, behavior: "instant" });
+    }, { once: true }), t.scrollTo({ top: o, left: e, behavior: s ? "smooth" : "instant" });
   }
-  scrollElementIntoView(t2, e4 = false) {
-    r3(t2, { scrollMode: "always", block: "start", inline: "start" }).forEach(({ top: o3, left: s3, el: l4 }) => {
-      const { top: r4 = 0, left: n4 = 0 } = this.getOffset(t2, l4, { top: o3, left: s3 });
-      this.scrollTo({ top: o3 - r4, left: s3 - n4 }, e4, l4);
+  scrollElementIntoView(t, e = false) {
+    r3(t, { scrollMode: "always", block: "start", inline: "start" }).forEach(({ top: o, left: s, el: l }) => {
+      const { top: r = 0, left: n = 0 } = this.getOffset(t, l, { top: o, left: s });
+      this.scrollTo({ top: o - r, left: s - n }, e, l);
     });
   }
 }
 export {
-  l3 as SwupScrollPlugin,
-  _ as Swup
+  F as Swup,
+  l3 as SwupScrollPlugin
 };
