@@ -169,7 +169,9 @@
             },
             fetchWhisper() {
                 // const date = `${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}`;
-                fetch(`https://note.ftls.xyz/microblog/whispers1.json?v=${NOW}`)
+                // 用户 js 定义端口变量
+                if(typeof WHISPERS === 'undefined') return;
+                fetch(`${WHISPERS}?v=${NOW}`)
                     .then(res => res.json())
                     .then(obj => {
                         this.whisper = this.mdToHtml(obj.whispers[0].content);
