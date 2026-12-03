@@ -248,14 +248,7 @@ async function networkFirstWithFallback(request) {
 
     // 兜底：返回简单的 HTML 提示
     return new Response(
-      `<!doctype html>
-<html lang="zh">
-<head><meta charset="utf-8"><title>离线</title></head>
-<body style="font-family:sans-serif;text-align:center;padding:4rem">
-  <h1>📶 当前处于离线状态</h1>
-  <p>请检查网络连接后刷新页面。</p>
-</body>
-</html>`,
+      `<!doctype html><meta charset=utf-8><title>Offline - Somnia</title><body style=font-family:sans-serif;text-align:center;padding:4rem><h1>📶 Offline</h1><p>Somnia`,
       { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
     );
   }
