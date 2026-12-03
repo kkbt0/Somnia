@@ -15,7 +15,7 @@ function somniaData() {
             }
             if (data.includes("mermaid")) {
                 Somnia.libs.mermaid.run();
-                this.$watch('$store.somnia.isDark', (n, o) => Somnia.libs.mermaid.run())
+                this.$watch('$store.somnia.isDark', (_n, _o) => Somnia.libs.mermaid.run())
             }
         }
     }

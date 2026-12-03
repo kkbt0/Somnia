@@ -20,14 +20,16 @@ const SOMNIA_LIBS = {
 }
 
 // CDN 击穿 ?v=xxx
-// INFO VERSION 由构建时间决定
+// INFO VERSION 由构建时间决定。 INFO 由 hugo.toml [outputs] 启用 info 模板在构建时生成，读取失败降级为客户端 NOW
 // NOW 为当前时间 分钟级击穿 Z 时区
 //const NOW = `${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}`; // 2026-06-16-13-38
 const NOW = `${new Date().toISOString().replace(/[-:T]/g, '').replace(/(.{4})(.{4})/, '$1-$2-').slice(0, 14)}Z`; // 2026-0616-1338
 let INFO = { v: NOW };
 try {
     INFO = localStorage.getItem('info') ? JSON.parse(localStorage.getItem('info')) : { v: NOW }; // 获取构建信息
-} catch (e) { }
+} catch (_e) {
+  console.log("[Somnia] [E] 读取 localStorage info 失败");
+}
 const VERSION = `v${INFO.v}`;
 
 // Hugo 注入

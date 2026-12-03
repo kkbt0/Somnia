@@ -78,7 +78,7 @@ const Somnia = {
     },
     res() {
         const res = document.querySelectorAll("[data-somnia]");
-        let result = {};
+        const result = {};
         res.forEach(el => {
             const key = el.getAttribute("data-somnia");
             result[key] = el;
@@ -168,7 +168,7 @@ const Somnia = {
         let hash = 0;
         if (str.length === 0) return hash;
         for (let i = 0; i < str.length; i++) {
-            let char = str.charCodeAt(i);
+            const char = str.charCodeAt(i);
             hash = ((hash << 5) - hash) + char;
             hash = hash & hash; // Convert to 32bit integer
         }
@@ -203,14 +203,14 @@ Somnia.libs = {
             // this.res.length === 0
             if (!this.res.length) this.load();
             Promise.all(this.res)
-                .then(r => {
+                .then(_r => {
                     new PagefindUI({
                         element: "#site-search",
                         showSubResults: true,
                         showImages: false
                     })
                 })
-                .catch(e => {
+                .catch(_e => {
                     console.warn('[Somnia] Lib Pagefind Error');
                     Somnia.showToast('搜索组件加载失败，请刷新页面重试');
                 })
@@ -224,10 +224,10 @@ Somnia.libs = {
         async run({ el, opt } = {}) {
             if (!this.res.length) this.load();
             Promise.all(this.res)
-                .then(r => {
+                .then(_r => {
                     new QRCode(el, opt);
                 })
-                .catch(e => {
+                .catch(_e => {
                     console.warn('[Somnia] Lib QRCode Error');
                     Somnia.showToast('二维码组件加载失败，请刷新页面重试');
                 })
@@ -249,7 +249,7 @@ Somnia.libs = {
         async run(element) {
             if (!this.res.length) await this.load();
             Promise.all(this.res)
-                .then(r => {
+                .then(_r => {
                     renderMathInElement(element, {
                         // customised options
                         // • auto-render specific keys, e.g.:
@@ -305,7 +305,7 @@ Somnia.libs = {
         async run() {
             if (!this.res.length) await this.load();
             Promise.all(this.res)
-                .then(r => {
+                .then(_r => {
                     const isDarkMode = document.documentElement.classList.contains('dark');
                     const showEl = document.querySelectorAll(isDarkMode ? '.mermaid-dark' : '.mermaid');
                     showEl.forEach(e => { e.style.display = 'block'; });
@@ -314,7 +314,7 @@ Somnia.libs = {
                     mermaid.initialize({ startOnLoad: false, theme: isDarkMode ? 'dark' : 'default' });
                     mermaid.run({ querySelector: isDarkMode ? ".mermaid-dark" : ".mermaid" }); // 幂等
                 })
-                .catch(e => {
+                .catch(_e => {
                     console.warn('[Somnia] Lib Mermaid Error');
                     Somnia.showToast('流程图组件加载失败，请刷新页面重试');
                 })
